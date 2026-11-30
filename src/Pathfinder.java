@@ -1,12 +1,5 @@
-public class Pathfinder
-{
-    /*
-    To run, copy/paste into main:
-    Pathfinder path = new Pathfinder(1,9);
-    path.findSolution(0,1);
-    System.out.println(Arrays.toString(path.getSolution()));
-    */
-    
+public class Pathfinder {
+    //used int[] to simulate nodes/arcs to be able to run and test, to be changed
     private int steps;
     private int index;
     private int startNode;
@@ -15,13 +8,12 @@ public class Pathfinder
     private int[] solution;
     private boolean solutionFound;
     
-    //remove, for testing
+    //this is simulating nodes/arcs, to be deleted
     private int[] nodes = new int[]{ 1, 2, 3, 4, 5, 6, 7, 8, 9 };
     private int[] arc1 = new int[]{ 1, 1, 2, 3, 4, 5, 6, 6, 8 };
     private int[] arc2 = new int[]{ 3, 2, 4, 4, 5, 6, 7, 8, 9 };
     
-    public Pathfinder(int start, int end)
-    {
+    public Pathfinder(int start, int end) {
         steps = 1;
         this.startNode = start;
         this.endNode = end;
@@ -36,16 +28,14 @@ public class Pathfinder
         return solution;
     }
     
-    public void findSolution(int lastNode, int currentNode)
-    {
+    public void findSolution(int lastNode, int currentNode) {
         int[] nodePossible = findNextNode(currentNode);
         for(int i = 0; i < nodePossible.length; i++)
         {
             if(isNewNode(nodePossible[i]))
             {
                 unviableNodes[index++] = nodePossible[i];
-                if(nodePossible[i] == endNode)
-                {
+                if(nodePossible[i] == endNode) {
                     steps++;
                     solutionFound = true;
                     solution = new int[steps];
@@ -60,8 +50,7 @@ public class Pathfinder
                 }
                 steps++;
                 findSolution(currentNode, nodePossible[i]);
-                if(solutionFound)
-                {
+                if(solutionFound) {
                     solution[steps] = currentNode;
                     steps--;
                     return;
@@ -69,54 +58,42 @@ public class Pathfinder
             }
         }
         steps--;
-        if(currentNode == startNode)
-        {
+        if(currentNode == startNode) {
             solution = new int[]{ -1 };
         }
     }
     
-    public int[] findNextNode(int currentNode)
-    {
+    public int[] findNextNode(int currentNode) {
         int[] index = new int[4];
         int arcIndexNum = 0;
         int indexFound = 0;
-        for(int i = 0; i < arc1.length; i++) //find arcs
-        {
-            if(currentNode == arc1[i] || currentNode == arc2[i])
-            {
+        for(int i = 0; i < arc1.length; i++) {
+            if(currentNode == arc1[i] || currentNode == arc2[i]) {
                 index[arcIndexNum++] = i;
                 indexFound++;
             }
         }
         
         int[] possibleNodes = new int[indexFound];
-        if(indexFound != 0)
-        {
-            for(int i = 0; i < possibleNodes.length; i++)
-            {
-                if(arc1[index[i]] != currentNode)
-                {
+        if(indexFound != 0) {
+            for(int i = 0; i < possibleNodes.length; i++) {
+                if(arc1[index[i]] != currentNode) {
                     possibleNodes[i] = arc1[index[i]];
                 }
-                else
-                {
+                else {
                     possibleNodes[i] = arc2[index[i]];
                 }
             }
             return possibleNodes;
         }
-        else
-        {
+        else {
             return new int[]{ -1 };
         }
     }
     
-    public boolean isNewNode(int node)
-    {
-        for(int i = 0; i < unviableNodes.length; i++)
-        {
-            if(node == unviableNodes[i])
-            {
+    public boolean isNewNode(int node) {
+        for(int i = 0; i < unviableNodes.length; i++) {
+            if(node == unviableNodes[i]) {
                 return false;
             }
         }
