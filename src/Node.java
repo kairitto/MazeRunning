@@ -3,15 +3,14 @@ public class Node {
     public int x; 
     public int y; 
     public String type; //Start, end or neither
-    public enum nodeState {UNVISITED, VISITED, ELIGIBLE, INELIGIBLE};
-    private nodeState state;
+    public NodeState state;
 
     public Node(int id, int x, int y, String Type) {
         this.nodeID = id;
         this.x = x;
         this.y = y;
         this.type = Type;
-        this.state = nodeState.UNVISITED;
+        this.state = NodeState.UNVISITED;
     }
 
     public int getnodeID(){
@@ -20,7 +19,7 @@ public class Node {
     public String getType(){
         return type;
     }
-    public nodeState getState(){
+    public NodeState getState(){
         return state;
     }
     public int getX(){
@@ -29,16 +28,30 @@ public class Node {
     public int getY(){
         return y;
     }
-
-    public void setState(nodeState newState){
+// May be repetitive, saved for now, delete later?
+    /* public void setState(NodeState newState){
         this.state = newState;
     }
+      */ 
     public void setType(String newType){
         this.type = newType;
     }
 
-//Method for deciding if start/end node or not, need maze data to finish
-    /* public boolean isStartNode(){
+//Methods for deciding if start/end node or not, unfinished
+    /*
+    public void determineNodeType(){
+        if (this.type == "start"){
+            this.type = "start";
+        }
+        else if (this.type == "end"){
+            this.type = "end";
+        }
+        else{
+            this.type = "neither";
+        }
+    }
+        
+     public boolean isStartNode(){
         if (this.type == "start"){
             return true;
         }
