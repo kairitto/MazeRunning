@@ -1,5 +1,4 @@
 public static void main(String [] args) {
-
     FileHandler fileHans = new FileHandler();
     Node[] nodes = fileHans.readNodes("sample_maze5.nodes.txt");
     Arc[] arcs = fileHans.readArcs("sample_maze5.arcs.txt");

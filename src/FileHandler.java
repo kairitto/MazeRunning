@@ -1,11 +1,7 @@
 import java.util.Scanner;
 import java.io.File;
 import java.io.FileNotFoundException;
-
-
-
-public class FileHandler {
-
+public class FileHandler{
     public int countTxtLines(String fileName) {
         int count = 0;
         try {
@@ -25,7 +21,6 @@ public class FileHandler {
     }
 
     public Node[] readNodes(String fileName) {
-
         int count = countTxtLines(fileName);
         int index = 0;
         Node[] nodes = new Node[count];
@@ -54,10 +49,8 @@ public class FileHandler {
         }
         return nodes;
     }
-
-
+    
     public Arc[] readArcs(String fileName){
-
                 int count = countTxtLines(fileName);
                 int index = 0;
                 Arc[] arcs = new Arc[count];
@@ -79,6 +72,3 @@ public class FileHandler {
         } return arcs;
     }
 }
-
-
-
