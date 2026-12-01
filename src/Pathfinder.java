@@ -7,7 +7,8 @@ public class Pathfinder {
     private int[] unviableNodes;
     private int[] solution;
     private boolean solutionFound;
-    
+
+// JS: Nice comment, and good technique.
     //this is simulating nodes/arcs, to be deleted
     private int[] nodes = new int[]{ 1, 2, 3, 4, 5, 6, 7, 8, 9 };
     private int[] arc1 = new int[]{ 1, 1, 2, 3, 4, 5, 6, 6, 8 };
@@ -28,6 +29,13 @@ public class Pathfinder {
         return solution;
     }
     
+// JS: You are actually quite close here to deriving a non-recursive solution to this
+// problem, using a stack. I am hoping we have time to discuss this in class, but if 
+// we do not, I can discuss it with you in lab.
+// For a recursive solution you are doing a bit more work than you need to.
+// You have the maze structure and you control it, so you can make use of it here.
+// the solver does not hve to keep its own list of unviable nodes or nodes in the path.
+// You can record this with the nodes in the maze.   
     public void findSolution(int lastNode, int currentNode) {
         int[] nodePossible = findNextNode(currentNode);
         for(int i = 0; i < nodePossible.length; i++)
@@ -49,6 +57,8 @@ public class Pathfinder {
                     return;
                 }
                 steps++;
+// JS: try having findSolution return a boolean value indicating whether it found=
+// its way out.   
                 findSolution(currentNode, nodePossible[i]);
                 if(solutionFound) {
                     solution[steps] = currentNode;
@@ -63,6 +73,15 @@ public class Pathfinder {
         }
     }
     
+// JS: this method is hard to follow.  In a code review I would "send it back" for that reason.
+// The allocation of int[4] is very suspicious; you can't make this type of assumption.
+// I THINK what this method is doing is returning a list of nodes which are adjacent
+// to currentNode.  That can be done more simply than you are doing here: just look along
+// the list of arcs.  (it may help to have a method in your arc class which states whether
+// a given arc is incident to a particular node, and another method to return the other node.)
+// But a big thing to note: if in fact this is what you are doing, consider that the topology
+// of the maze does not change! In other words, the 'find adjacent nodes' can and should be
+// done once, for each node, before you start trying to find your way out. 
     public int[] findNextNode(int currentNode) {
         int[] index = new int[4];
         int arcIndexNum = 0;

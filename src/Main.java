@@ -1,3 +1,8 @@
+
+// JS: There seems to be a biut of confusion here, as you have a Main.java with
+// a main() function, and also an App.java with a main(). Feels like the team needs
+// to confer quickly and get on the same page.  
+
 public static void main(String [] args) {
     FileHandler fileHans = new FileHandler();
     Node[] nodes = fileHans.readNodes("sample_maze5.nodes.txt");
