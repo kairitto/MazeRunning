@@ -1,102 +1,59 @@
 public class Pathfinder {
     //used int[] to simulate nodes/arcs to be able to run and test, to be changed
-    private int steps;
-    private int index;
-    private int startNode;
-    private int endNode;
-    private int[] unviableNodes;
-    private int[] solution;
+    private int stepsIndex;
+    private Node[] solution;
     private boolean solutionFound;
+    Node startNode;
+    Node endNode;
+    Maze maze;
     
-    //this is simulating nodes/arcs, to be deleted
-    private int[] nodes = new int[]{ 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-    private int[] arc1 = new int[]{ 1, 1, 2, 3, 4, 5, 6, 6, 8 };
-    private int[] arc2 = new int[]{ 3, 2, 4, 4, 5, 6, 7, 8, 9 };
-    
-    public Pathfinder(int start, int end) {
-        steps = 1;
-        this.startNode = start;
-        this.endNode = end;
-        this.unviableNodes = new int[nodes.length];
-        this.unviableNodes[0] = startNode;
-        this.index = 1;
+    public Pathfinder(Maze maze) {
+        this.maze = maze;
+        stepsIndex = 1;
         solutionFound = false;
+        this.startNode = maze.getStartNode();
+        this.endNode = maze.getEndNode();
     }
     
-    public int[] getSolution()
-    {
+    public Node[] getSolution() {
         return solution;
     }
     
-    public void findSolution(int lastNode, int currentNode) {
-        int[] nodePossible = findNextNode(currentNode);
-        for(int i = 0; i < nodePossible.length; i++)
+    public void findSolution(Node currentNode) {
+        Node[] adjNode = maze.getAdjNode(currentNode);
+        while(true)
         {
-            if(isNewNode(nodePossible[i]))
+            System.out.println(currentNode.getId());
+            Node nextNode = maze.getNextNode(adjNode);
+            if(nextNode == null) {
+                stepsIndex--;
+                if(currentNode == startNode) {
+                    solution = new Node[]{ null };
+                }
+                return;
+            }
+            nextNode.setNodeState(Node.NodeState.VISITED);
+            if(solutionFound) {
+                solution[stepsIndex] = currentNode;
+                stepsIndex--;
+                return;
+            }
+            else if(nextNode.getType() == Node.NodeType.END)
             {
-                unviableNodes[index++] = nodePossible[i];
-                if(nodePossible[i] == endNode) {
-                    steps++;
-                    solutionFound = true;
-                    solution = new int[steps];
-                    steps--;
-                    
-                    solution[steps] = nodePossible[i];
-                    steps--;
-                    
-                    solution[steps] = currentNode;
-                    steps--;
-                    return;
-                }
-                steps++;
-                findSolution(currentNode, nodePossible[i]);
-                if(solutionFound) {
-                    solution[steps] = currentNode;
-                    steps--;
-                    return;
-                }
+                stepsIndex++;
+                solutionFound = true;
+                solution = new Node[stepsIndex];
+                stepsIndex--;
+                
+                solution[stepsIndex] = nextNode;
+                stepsIndex--;
+                
+                solution[stepsIndex] = currentNode;
+                stepsIndex--;
+                return;
             }
+            stepsIndex++;
+            findSolution(nextNode);
         }
-        steps--;
-        if(currentNode == startNode) {
-            solution = new int[]{ -1 };
-        }
-    }
-    
-    public int[] findNextNode(int currentNode) {
-        int[] index = new int[4];
-        int arcIndexNum = 0;
-        int indexFound = 0;
-        for(int i = 0; i < arc1.length; i++) {
-            if(currentNode == arc1[i] || currentNode == arc2[i]) {
-                index[arcIndexNum++] = i;
-                indexFound++;
-            }
-        }
-        
-        int[] possibleNodes = new int[indexFound];
-        if(indexFound != 0) {
-            for(int i = 0; i < possibleNodes.length; i++) {
-                if(arc1[index[i]] != currentNode) {
-                    possibleNodes[i] = arc1[index[i]];
-                }
-                else {
-                    possibleNodes[i] = arc2[index[i]];
-                }
-            }
-            return possibleNodes;
-        }
-        else {
-            return new int[]{ -1 };
-        }
-    }
-    
-    public boolean isNewNode(int node) {
-        for(int i = 0; i < unviableNodes.length; i++) {
-            if(node == unviableNodes[i]) {
-                return false;
-            }
-        }
-        return true;
     }
 }
