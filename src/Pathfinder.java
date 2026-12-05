@@ -21,8 +21,8 @@ public class Pathfinder {
     
     public void findSolution(Node currentNode) {
         Node[] adjNode = maze.getAdjNode(currentNode);
-        while(true)
-        {
+        currentNode.setNodeState(Node.NodeState.VISITED);
+        while(true) {
             System.out.println(currentNode.getId());
             Node nextNode = maze.getNextNode(adjNode);
             if(nextNode == null) {
@@ -30,12 +30,6 @@ public class Pathfinder {
                 if(currentNode == startNode) {
                     solution = new Node[]{ null };
                 }
-                return;
-            }
-            nextNode.setNodeState(Node.NodeState.VISITED);
-            if(solutionFound) {
-                solution[stepsIndex] = currentNode;
-                stepsIndex--;
                 return;
             }
             else if(nextNode.getType() == Node.NodeType.END)
@@ -54,6 +48,12 @@ public class Pathfinder {
             }
             stepsIndex++;
             findSolution(nextNode);
+            
+            if(solutionFound) {
+                solution[stepsIndex] = currentNode;
+                stepsIndex--;
+                return;
+            }
         }
     }
 }

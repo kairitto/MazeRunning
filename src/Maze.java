@@ -42,9 +42,10 @@ public class Maze {
     {
         int allAdjNode = getAdjNodeQty(node);
         Node[] adjNode = new Node[allAdjNode];
+        
         int adjNodeIndex = 0;
         
-        for(int i = 0; i < allAdjNode; i++) {
+        for(int i = 0; i < arcs.length; i++) {
             if(arcs[i].getFirstNode() == node) {
                 adjNode[adjNodeIndex++] = arcs[i].getSecondNode();
             }
@@ -52,6 +53,7 @@ public class Maze {
                 adjNode[adjNodeIndex++] = arcs[i].getFirstNode();
             }
         }
+        
         return adjNode;
     }
     
