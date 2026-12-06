@@ -3,16 +3,15 @@ public class Node {
     private int x;
     private int y;
     enum NodeState { VISITED, NOT_VISITED };
-    enum NodeType { REGULAR, START, END }
     private NodeState nodeState;
-    private NodeType type;
+    private MazeFilesReader.NodeType type;
 
-    public Node(int id, int x, int y, NodeType type) {
+    public Node(int id, int x, int y, MazeFilesReader.NodeType type) {
         this.id = id;
         this.x = x;
         this.y = y;
-        this.type = type;
         this.nodeState = NodeState.NOT_VISITED;
+        this.type = type;
     }
 
     public String toString() {
@@ -30,13 +29,11 @@ public class Node {
     public int getX() {
         return x;
     }
+
+    public MazeFilesReader.NodeType getType(){ return type; }
     
     public NodeState getNodeState() {
         return nodeState;
-    }
-    
-    public NodeType getType() {
-        return type;
     }
     
     public void setNodeState(NodeState nodeState) {
