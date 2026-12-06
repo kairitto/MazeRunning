@@ -10,7 +10,7 @@ public class Arc {
     }
 
     public String toString() {
-        return "First: " + firstNode + " Second: " + secondNode + " Length: " + arcLength;
+        return "First: " + firstNode.getId() + " Second: " + secondNode.getId() + " Length: " + arcLength;
     }
     
     public Node getFirstNode() {
