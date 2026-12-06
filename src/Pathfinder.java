@@ -32,7 +32,7 @@ public class Pathfinder {
                 }
                 return;
             }
-            else if(nextNode.getType() == Node.NodeType.END)
+            else if(nextNode.getType() == MazeFilesReader.NodeType.END)
             {
                 stepsIndex++;
                 solutionFound = true;
