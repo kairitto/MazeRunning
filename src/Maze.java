@@ -9,7 +9,7 @@ public class Maze {
     
     public Node getStartNode() {
         for(int i = 0; i < nodes.length; i++) {
-            if(nodes[i].getType() == Node.NodeType.START) { //fix with enum
+            if(nodes[i].getType() == MazeFilesReader.NodeType.START) {
                 return nodes[i];
             }
         }
@@ -18,7 +18,7 @@ public class Maze {
     
     public Node getEndNode() {
         for(int i = 0; i < nodes.length; i++) {
-            if(nodes[i].getType() == Node.NodeType.END) { //fix with enum
+            if(nodes[i].getType() == MazeFilesReader.NodeType.END) {
                 return nodes[i];
             }
         }

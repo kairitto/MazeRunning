@@ -1,5 +1,5 @@
-import static org.junit.jupiter.api.Assertions.*;
-class MazeTest
-{
+import org.junit.jupiter.api.Test;
+
+class MazeTest {
 
 }
