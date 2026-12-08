@@ -4,9 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 class ArcTest {
     @Test
     void testToString() {
-        Node node1 = new Node(1, 2, 3, MazeFilesReader.NodeType.START);
-        Node node2 = new Node(4, 5, 6, MazeFilesReader.NodeType.END);
-        Node node3 = new Node(7, 8, 9, MazeFilesReader.NodeType.REGULAR);
+        Node node1 = new Node(1, 2, 3, NodeType.START);
+        Node node2 = new Node(4, 5, 6, NodeType.END);
+        Node node3 = new Node(7, 8, 9, NodeType.REGULAR);
 
         Arc arc1 = new Arc(node1, node3, 1.0);
         Arc arc2 = new Arc(node3, node2, 1.0);
@@ -19,9 +19,9 @@ class ArcTest {
 
     @Test
     void testDoesItArc() {
-        Node node1 = new Node(1, 2, 3, MazeFilesReader.NodeType.START);
-        Node node2 = new Node(4, 5, 6, MazeFilesReader.NodeType.END);
-        Node node3 = new Node(7, 8, 9, MazeFilesReader.NodeType.REGULAR);
+        Node node1 = new Node(1, 2, 3, NodeType.START);
+        Node node2 = new Node(4, 5, 6, NodeType.END);
+        Node node3 = new Node(7, 8, 9, NodeType.REGULAR);
 
         Arc arc1 = new Arc(node1, node3, 1.0);
         Arc arc2 = new Arc(node3, node2, 1.0);
@@ -37,9 +37,9 @@ class ArcTest {
 
     @Test
     void testGetFirstNode() {
-        Node node1 = new Node(1, 2, 3, MazeFilesReader.NodeType.START);
-        Node node2 = new Node(4, 5, 6, MazeFilesReader.NodeType.END);
-        Node node3 = new Node(7, 8, 9, MazeFilesReader.NodeType.REGULAR);
+        Node node1 = new Node(1, 2, 3, NodeType.START);
+        Node node2 = new Node(4, 5, 6, NodeType.END);
+        Node node3 = new Node(7, 8, 9, NodeType.REGULAR);
 
         Arc arc1 = new Arc(node1, node3, 1.0);
         Arc arc2 = new Arc(node3, node2, 1.0);
@@ -48,12 +48,11 @@ class ArcTest {
         assertEquals(node3, arc2.getFirstNode());
     }
 
-
     @Test
     void testGetSecondNode() {
-        Node node1 = new Node(1, 2, 3, MazeFilesReader.NodeType.START);
-        Node node2 = new Node(4, 5, 6, MazeFilesReader.NodeType.END);
-        Node node3 = new Node(7, 8, 9, MazeFilesReader.NodeType.REGULAR);
+        Node node1 = new Node(1, 2, 3, NodeType.START);
+        Node node2 = new Node(4, 5, 6, NodeType.END);
+        Node node3 = new Node(7, 8, 9, NodeType.REGULAR);
 
         Arc arc1 = new Arc(node1, node3, 1.0);
         Arc arc2 = new Arc(node3, node2, 1.0);
@@ -64,9 +63,9 @@ class ArcTest {
 
     @Test
     void testArcLength() {
-        Node node1 = new Node(1, 2, 3, MazeFilesReader.NodeType.START);
-        Node node2 = new Node(4, 5, 6, MazeFilesReader.NodeType.END);
-        Node node3 = new Node(7, 8, 9, MazeFilesReader.NodeType.REGULAR);
+        Node node1 = new Node(1, 2, 3, NodeType.START);
+        Node node2 = new Node(4, 5, 6, NodeType.END);
+        Node node3 = new Node(7, 8, 9, NodeType.REGULAR);
 
         Arc arc1 = new Arc(node1, node3, 1.0);
         Arc arc2 = new Arc(node3, node2, 1.0);
@@ -74,5 +73,4 @@ class ArcTest {
         assertEquals(1.0, arc1.getArcLength());
         assertEquals(1.0, arc2.getArcLength());
     }
-
 }

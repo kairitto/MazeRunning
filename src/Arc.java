@@ -3,10 +3,10 @@ public class Arc {
     private Node secondNode;
     private double arcLength;
 
-    public Arc(Node firstNode, Node secondNode, double arcLength) {
-        this.firstNode = firstNode;
-        this.secondNode = secondNode;
-        this.arcLength = arcLength;
+    public Arc(Node node1, Node node2, double length) {
+        firstNode = node1;
+        secondNode = node2;
+        arcLength = length;
     }
 
     public String toString() {
@@ -21,7 +21,9 @@ public class Arc {
         return secondNode;
     }
 
-    public double getArcLength(){ return arcLength; }
+    public double getArcLength(){
+        return arcLength;
+    }
     
 }
 
