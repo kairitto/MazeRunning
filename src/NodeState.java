@@ -16,4 +16,3 @@ enum NodeState { UNVISITED, VISITED, ELIGIBLE, INELIGIBLE };
         return newState.getState();
     }
   }
-}
