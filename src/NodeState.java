@@ -1,3 +1,5 @@
+public class NodeState{
+
 public enum NodeState {
     UNVISITED,
     VISITED,
@@ -17,4 +19,5 @@ public enum NodeState {
     public String setState(NodeState newState) {
         return newState.getState();
     }
+  }
 }
