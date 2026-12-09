@@ -1,17 +1,29 @@
 public class Arc {
-    int firstNode;
-    int secondNode;
-    double arcLength;
+    private Node firstNode;
+    private Node secondNode;
+    private double arcLength;
 
-    public Arc(int firstNode, int secondNode, double arcLength) {
-        this.firstNode = firstNode;
-        this.secondNode = secondNode;
-        this.arcLength = arcLength;
+    public Arc(Node node1, Node node2, double length) {
+        firstNode = node1;
+        secondNode = node2;
+        arcLength = length;
     }
 
     public String toString() {
-        return "First: " + firstNode + " Second: " + secondNode + " Length: " + arcLength;
+        return "First: " + firstNode.getId() + " Second: " + secondNode.getId() + " Length: " + arcLength;
+    }
+    
+    public Node getFirstNode() {
+        return firstNode;
+    }
+    
+    public Node getSecondNode() {
+        return secondNode;
     }
 
+    public double getArcLength(){
+        return arcLength;
+    }
+    
 }
 

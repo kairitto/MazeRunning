@@ -1,6 +1,6 @@
 public class NodeState{
 
-enum NodeState { UNVISITED, VISITED, ELIGIBLE, INELIGIBLE };
+    public enum NodeState {VISITED, NOT_VISITED };
 
     private final String state; 
 

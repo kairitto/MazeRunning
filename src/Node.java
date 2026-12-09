@@ -1,17 +1,42 @@
 public class Node {
     private int id;
-    private int x;
-    private int y;
-    private String type;
+    private int xVal;
+    private int yVal;
+    enum NodeState { VISITED, NOT_VISITED };
+    private NodeState nodeState;
+    private NodeType type;
 
-    public Node(int id, int x, int y, String type) {
-        this.id = id;
-        this.x = x;
-        this.y = y;
-        this.type = type;
+    public Node(int nodeId, int nodeX, int nodeY, NodeType nodeType) {
+        id = nodeId;
+        xVal = nodeX;
+        yVal = nodeY;
+        nodeState = NodeState.NOT_VISITED;
+        type = nodeType;
     }
 
     public String toString() {
-        return "Node ID: " + id + " Location: " + x + "," + y + " Type: " + type;
+        return "Node ID: " + id + " Location: " + xVal + "," + yVal + " Type: " + type;
         }
+    
+    public int getId() {
+        return id;
     }
+    
+    public int getyVal() {
+        return yVal;
+    }
+    
+    public int getxVal() {
+        return xVal;
+    }
+
+    public NodeType getType(){ return type; }
+    
+    public NodeState getNodeState() {
+        return nodeState;
+    }
+    
+    public void setNodeState(NodeState nodeState) {
+        this.nodeState = nodeState;
+    }
+}
