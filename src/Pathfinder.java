@@ -1,5 +1,4 @@
 public class Pathfinder {
-    //used int[] to simulate nodes/arcs to be able to run and test, to be changed
     private int stepsIndex;
     private Node[] solution;
     private boolean solutionFound;
@@ -7,23 +6,27 @@ public class Pathfinder {
     Node endNode;
     Maze maze;
     
-    public Pathfinder(Maze maze) {
-        this.maze = maze;
+    public Pathfinder(Maze currentMaze) {
+        maze = currentMaze;
         stepsIndex = 1;
         solutionFound = false;
-        this.startNode = maze.getStartNode();
-        this.endNode = maze.getEndNode();
+        startNode = maze.getStartNode();
+        endNode = maze.getEndNode();
     }
     
     public Node[] getSolution() {
         return solution;
     }
-    
+
     public void findSolution(Node currentNode) {
+        if(currentNode == null)
+        {
+            solution = new Node[]{ null };
+            return;
+        }
         Node[] adjNode = maze.getAdjNode(currentNode);
         currentNode.setNodeState(Node.NodeState.VISITED);
         while(true) {
-            System.out.println(currentNode.getId());
             Node nextNode = maze.getNextNode(adjNode);
             if(nextNode == null) {
                 stepsIndex--;
@@ -32,7 +35,7 @@ public class Pathfinder {
                 }
                 return;
             }
-            else if(nextNode.getType() == Node.NodeType.END)
+            else if(nextNode.getType() == NodeType.END)
             {
                 stepsIndex++;
                 solutionFound = true;
