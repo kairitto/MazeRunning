@@ -19,7 +19,6 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.geom.Ellipse2D;
-import java.awt.geom.Rectangle2D;
 import java.awt.geom.Line2D;
 import javax.swing.*;
 
@@ -35,6 +34,10 @@ public class MazeDraw extends JPanel {
         maze = mz;
     }
 
+    public Maze getMaze(){
+        return maze;
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -48,28 +51,27 @@ public class MazeDraw extends JPanel {
                 RenderingHints.VALUE_ANTIALIAS_ON
         );
 
-        Space[] spaces = maze.getSpaceList();
-        
         // Loop through list of arcs. We presume these are accessible in some way through the maze object.
-        for(Arc arc : maze.arcs){
-            int x0 = arc.getFirstNode().getX();
-            int y0 = arc.getFirstNode().getY();
-            int x1 = arc.getSecondNode().getX();
-            int y1 = arc.getSecondNode().getY();
-            drawArc( g2d, x0, y0, x1, y1 );
+        for (Arc arc : maze.arcs) {
+            int x0 = arc.getFirstNode().getxVal();
+            int y0 = arc.getFirstNode().getyVal();
+            int x1 = arc.getSecondNode().getxVal();
+            int y1 = arc.getSecondNode().getyVal();
+            drawArc(g2d, x0, y0, x1, y1);
         }
 
         // Loop through list of nodes, draw all nodes
         // The Color class has many predefined colors like Color.GREEN, Color.BLUE, Color.RED, etc.
         for (Node node : maze.nodes) {
-            int xcoordinate = node.getX();
-            int ycoordinate = node.getY();
-            Color color = Color.BLACK; //not visited color
+            int xCoordinate = node.getxVal();
+            int yCoordinate = node.getyVal();
+            Color color = getNodeColor(node); //not visited color
+            drawCircleNode(g2d, xCoordinate, yCoordinate, color);
 
-            if (node.getType() == Node.NodeType.START) {
-                color = Color.RED;
-            } else if (node.getType() == Node.NodeType.END) {
-                color = Color.BLUE;
+            if (node.getType() == NodeType.START) {
+                g2d.setColor(Color.RED);
+            } else if (node.getType() == NodeType.END) {
+                g2d.setColor(Color.BLUE);
             } else if (node.getNodeState() == Node.NodeState.VISITED) {
                 color = Color.GREEN;
             /* re-open if you want to use these states later
@@ -79,17 +81,18 @@ public class MazeDraw extends JPanel {
                 color = Color.PINK;
             }
             */
-            drawCircleNode( g2d, xcoordinate, ycoordinate, color);
+                drawCircleNode(g2d, xCoordinate, yCoordinate, color);
+            }
         }
     }
 
     // Currently we are not using this routine; suppress the warning to that effect.
-    @SuppressWarnings("unused")
+    /* @SuppressWarnings
     private void drawSquareNode(Graphics2D g2d, int xcoord, int ycoord, Color color) {
         Rectangle2D rect = new Rectangle2D.Double(xcoord, ycoord, nodeSize, nodeSize);
         g2d.setColor(color);
         g2d.fill(rect);
-    }
+    } */
 
     private void drawCircleNode(Graphics2D g2d, int xcoord, int ycoord, Color color) {
         Ellipse2D ellipse = new Ellipse2D.Double(xcoord, ycoord, nodeSize, nodeSize);
@@ -104,10 +107,10 @@ public class MazeDraw extends JPanel {
         g2d.draw(new Line2D.Double(x0 + nodeSize / 2, y0 + nodeSize / 2, x1 + nodeSize / 2, y1 + nodeSize / 2));
     }
     
-    public Color getNodeColor(Node node) {
-        if (node.getType() == Node.NodeType.START) {
+    public static Color getNodeColor(Node node) {
+        if (node.getType() == NodeType.START) {
             return Color.RED;
-        } else if (node.getType() == Node.NodeType.END) {
+        } else if (node.getType() == NodeType.END) {
             return Color.BLUE;
         } else if (node.getNodeState() == Node.NodeState.VISITED) {
             return Color.GREEN;

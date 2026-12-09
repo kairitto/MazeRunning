@@ -1,8 +1,13 @@
+import java.awt.*;
+
 public class Node {
     private int id;
     private int xVal;
     private int yVal;
-    enum NodeState { VISITED, NOT_VISITED };
+
+    public enum NodeState {VISITED, NOT_VISITED}
+
+    ;
     private NodeState nodeState;
     private NodeType type;
 
@@ -16,27 +21,30 @@ public class Node {
 
     public String toString() {
         return "Node ID: " + id + " Location: " + xVal + "," + yVal + " Type: " + type;
-        }
-    
+    }
+
     public int getId() {
         return id;
     }
-    
+
     public int getyVal() {
         return yVal;
     }
-    
+
     public int getxVal() {
         return xVal;
     }
 
-    public NodeType getType(){ return type; }
-    
+    public NodeType getType() {
+        return type;
+    }
+
     public NodeState getNodeState() {
         return nodeState;
     }
-    
+
     public void setNodeState(NodeState nodeState) {
         this.nodeState = nodeState;
     }
-}
+
+    }

@@ -55,8 +55,7 @@ public static void main(String [] args) {
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame( windowTitle );
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            // frame.add(new MazeDraw( maze ));
-
+            frame.add(new MazeDraw( maze ));
             // coordinate system starts at upper left corner
             frame.setSize(600, 450);
             frame.setLocationRelativeTo(null); // Center on screen
