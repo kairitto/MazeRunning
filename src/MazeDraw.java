@@ -12,7 +12,7 @@
 // the look of this drawing code as much as you wish.  But the code here is enough
 // to do the assignment.  You will need to fill in the parts where you get the actual
 // node and arc data from your maze object.  These are indicated with comments.
-/*
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
@@ -49,27 +49,37 @@ public class MazeDraw extends JPanel {
         );
 
         Space[] spaces = maze.getSpaceList();
-
-        // Loop through list of arcs.
-        // We presume these are accessible in some way through the maze object.
-        for (EACH ARC) {
-
-            // (x0,yo) and (x1, y1) are the coordinates of the nodes at
-            // each end of the arc. These are stored in the nodes file.
-            drawArc(g2d, xo, y0, x1, y1);
+        
+        // Loop through list of arcs. We presume these are accessible in some way through the maze object.
+        for(Arc arc : maze.arcs){
+            int x0 = arc.getFirstNode().getX();
+            int y0 = arc.getFirstNode().getY();
+            int x1 = arc.getSecondNode().getX();
+            int y1 = arc.getSecondNode().getY();
+            drawArc( g2d, x0, y0, x1, y1 );
         }
 
         // Loop through list of nodes, draw all nodes
-        // Nodes are drawn after arcs so that node shapes appear on top.
-        // x and y coordinates are from nodes file.
-        // Color of node should be set according to node's role:
-        // start, end, in the path, not in the path.
         // The Color class has many predefined colors like Color.GREEN, Color.BLUE, Color.RED, etc.
-        for (EACH NODE) {
+        for (Node node : maze.nodes) {
+            int xcoordinate = node.getX();
+            int ycoordinate = node.getY();
+            Color color = Color.BLACK; //not visited color
 
-            // You can draw as either circles or squares,
-            // or if you prefer, a shape of your own devising.
-            drawCircleNode(g2d, xcoordinate, ycoordinate, color);
+            if (node.getType() == Node.NodeType.START) {
+                color = Color.RED;
+            } else if (node.getType() == Node.NodeType.END) {
+                color = Color.BLUE;
+            } else if (node.getNodeState() == Node.NodeState.VISITED) {
+                color = Color.GREEN;
+            /* re-open if you want to use these states later
+            } else if(node.getNodeState() == Node.NodeState.INELIGIBLE) {
+                color = Color.GRAY;
+            } else if(node.getNodeState() == Node.NodeState.ELIGIBLE) {
+                color = Color.PINK;
+            }
+            */
+            drawCircleNode( g2d, xcoordinate, ycoordinate, color);
         }
     }
 
@@ -93,5 +103,16 @@ public class MazeDraw extends JPanel {
         // Line endpoints offset by half the size value so they land in centers of nodes
         g2d.draw(new Line2D.Double(x0 + nodeSize / 2, y0 + nodeSize / 2, x1 + nodeSize / 2, y1 + nodeSize / 2));
     }
+    
+    public Color getNodeColor(Node node) {
+        if (node.getType() == Node.NodeType.START) {
+            return Color.RED;
+        } else if (node.getType() == Node.NodeType.END) {
+            return Color.BLUE;
+        } else if (node.getNodeState() == Node.NodeState.VISITED) {
+            return Color.GREEN;
+        } else {
+            return Color.BLACK;
+        }
+    }
 }
-*/
