@@ -25,6 +25,7 @@ public class Maze {
         return null;
     }
     
+    // JS: I think this should be private, as I can't imagine it's useful to the public.  
     public int getAdjNodeQty(Node node)
     {
         int adjQty = 0;
@@ -38,6 +39,8 @@ public class Maze {
         return adjQty;
     }
     
+    // JS: excellent method, a very good one to have here.   
+    // A good example of hiding complexity, both of the data structure and the first/second node aspect of the arcs.  
     public Node[] getAdjNode(Node node)
     {
         int allAdjNode = getAdjNodeQty(node);
@@ -56,6 +59,9 @@ public class Maze {
         return adjNode;
     }
     
+    // JS: I think this method belongs in the Pathfinder, if anywhere.
+    // Its content gives it away: it has to do with the current path. 
+    // That is a concern opf the pathfinder, not part of the structure of the graph.  
     public Node getNextNode(Node[] adjNodes) {
         for(int i = 0; i < adjNodes.length; i++) {
             if(adjNodes[i] != null) {

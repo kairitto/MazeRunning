@@ -1,6 +1,10 @@
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 public static void main(String [] args) {
+
+// JS: This first bit, about reading in the data, absolutely should also have been encapsulated
+// in the MazeFilesReader class, along with the readNodes and readArcs methods.  
+// You don't want to clutter up the main() function with this sort of detail.      
     Scanner scanner = new Scanner(System.in);
     System.out.println("Please enter the file name for Nodes: ");
     String fileNameNodes = scanner.nextLine();
