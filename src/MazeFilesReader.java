@@ -57,7 +57,7 @@ public class MazeFilesReader {
                 boolean validType = true;
 
                 if (tokens.length == 4) {
-                    String stType = tokens[3];
+                    String stType = tokens[3].trim();
                     if (stType.equalsIgnoreCase("start")) {
                         type = NodeType.START;
                     } else if (stType.equalsIgnoreCase("end")) {
