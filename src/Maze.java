@@ -2,14 +2,14 @@ public class Maze {
     Node[] nodes;
     Arc[] arcs;
     
-    public Maze(Node[] nodes, Arc[] arcs) {
-        this.nodes = nodes;
-        this.arcs = arcs;
+    public Maze(Node[] nodeArr, Arc[] arcArr) {
+        nodes = nodeArr;
+        arcs = arcArr;
     }
     
     public Node getStartNode() {
         for(int i = 0; i < nodes.length; i++) {
-            if(nodes[i].getType() == MazeFilesReader.NodeType.START) {
+            if(nodes[i].getType() == NodeType.START) {
                 return nodes[i];
             }
         }
@@ -18,7 +18,7 @@ public class Maze {
     
     public Node getEndNode() {
         for(int i = 0; i < nodes.length; i++) {
-            if(nodes[i].getType() == MazeFilesReader.NodeType.END) {
+            if(nodes[i].getType() == NodeType.END) {
                 return nodes[i];
             }
         }
@@ -53,7 +53,6 @@ public class Maze {
                 adjNode[adjNodeIndex++] = arcs[i].getFirstNode();
             }
         }
-        
         return adjNode;
     }
     

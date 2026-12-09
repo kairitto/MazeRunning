@@ -3,12 +3,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 public class MazeFilesReader {
-
-    public enum NodeType{
-        REGULAR,
-        START,
-        END
-    }
     public static int countTxtLines(String fileName) {
         int count = 0;
         try {

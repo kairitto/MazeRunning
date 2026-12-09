@@ -54,11 +54,11 @@ public class MazeFilesReaderTest {
 
             assertEquals(4, nodes.length);
             assertEquals(1, nodes[0].getId());
-            assertEquals(MazeFilesReader.NodeType.START, nodes[0].getType());
+            assertEquals(NodeType.START, nodes[0].getType());
             assertEquals(2, nodes[1].getId());
-            assertEquals(MazeFilesReader.NodeType.REGULAR, nodes[1].getType());
+            assertEquals(NodeType.REGULAR, nodes[1].getType());
             assertEquals(4, nodes[2].getId());
-            assertEquals(MazeFilesReader.NodeType.END, nodes[2].getType());
+            assertEquals(NodeType.END, nodes[2].getType());
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -76,10 +76,10 @@ public class MazeFilesReaderTest {
             arcWriter.close();
 
             Node [] nodes = {
-                    new Node (1, 0, 1, MazeFilesReader.NodeType.START),
-                    new Node (2, 1, 2, MazeFilesReader.NodeType.REGULAR),
-                    new Node (3, 2, 3, MazeFilesReader.NodeType.REGULAR),
-                    new Node (4, 3, 0, MazeFilesReader.NodeType.END)
+                    new Node (1, 0, 1, NodeType.START),
+                    new Node (2, 1, 2, NodeType.REGULAR),
+                    new Node (3, 2, 3, NodeType.REGULAR),
+                    new Node (4, 3, 0, NodeType.END)
             };
 
             Arc[] arcs = MazeFilesReader.readArcs(file.getPath(), nodes); // something for nodes array? );

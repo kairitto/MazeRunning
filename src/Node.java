@@ -1,36 +1,36 @@
 public class Node {
     private int id;
-    private int x;
-    private int y;
+    private int xVal;
+    private int yVal;
     enum NodeState { VISITED, NOT_VISITED };
     private NodeState nodeState;
-    private MazeFilesReader.NodeType type;
+    private NodeType type;
 
-    public Node(int id, int x, int y, MazeFilesReader.NodeType type) {
-        this.id = id;
-        this.x = x;
-        this.y = y;
-        this.nodeState = NodeState.NOT_VISITED;
-        this.type = type;
+    public Node(int nodeId, int nodeX, int nodeY, NodeType nodeType) {
+        id = nodeId;
+        xVal = nodeX;
+        yVal = nodeY;
+        nodeState = NodeState.NOT_VISITED;
+        type = nodeType;
     }
 
     public String toString() {
-        return "Node ID: " + id + " Location: " + x + "," + y + " Type: " + type;
+        return "Node ID: " + id + " Location: " + xVal + "," + yVal + " Type: " + type;
         }
     
     public int getId() {
         return id;
     }
     
-    public int getY() {
-        return y;
+    public int getyVal() {
+        return yVal;
     }
     
-    public int getX() {
-        return x;
+    public int getxVal() {
+        return xVal;
     }
 
-    public MazeFilesReader.NodeType getType(){ return type; }
+    public NodeType getType(){ return type; }
     
     public NodeState getNodeState() {
         return nodeState;

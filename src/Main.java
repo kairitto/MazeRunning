@@ -1,8 +1,6 @@
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
-
 public static void main(String [] args) {
-    //sample input: ..\Node\sample_maze.nodes.txt & change all "nodes" to "arcs" for the second line
     Scanner scanner = new Scanner(System.in);
     System.out.println("Please enter the file name for Nodes: ");
     String fileNameNodes = scanner.nextLine();
